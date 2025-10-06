@@ -1,0 +1,30 @@
+{
+  "name": "content-understanding-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "postinstall": "echo 'Run `npx shadcn-ui@latest init` to complete shadcn setup (optional)'"
+  },
+  "dependencies": {
+    "next": "14.0.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "axios": "1.4.0",
+    "lucide-react": "^0.441.0",
+    "@headlessui/react": "^1.7.18",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^3.3.1",
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.3.1",
+    "@types/react": "19.1.12",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "5.9.2"
+  }
+}

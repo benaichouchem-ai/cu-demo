@@ -1,0 +1,96 @@
+{
+    "description": "MCQ compliance analyzer for video content with automatic segmentation",
+    "baseAnalyzerId": "prebuilt-videoAnalyzer",
+    "config": {
+        "returnDetails": true,
+        "segmentationMode": "auto",
+        "disableContentFiltering" : true
+    },
+    "fieldSchema": {
+        "fields": {
+            "ComplianceAnalysis": {
+                "type": "array",
+                "method": "generate",
+                "description": "Compliance analysis results for each video segment",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "OffensiveContentLevel": {
+                            "type": "string",
+                            "enum": ["None", "Moderate", "High"],
+                            "description": "Rate the level of offensive content in this segment"
+                        },
+                        "HateSpeechLevel": {
+                            "type": "string",
+                            "enum": ["None", "Low", "Medium", "High"],
+                            "description": "Presence of hate speech or discriminatory language in this segment"
+                        },
+                        "ReligiousOrCulturalOffence": {
+                            "type": "string",
+                            "enum": ["NoIssue", "MinorOffence", "MajorOffence"],
+                            "description": "Does this segment contain content that offends religious beliefs or cultural values"
+                        },
+                        "DrugAlcoholPromotion": {
+                            "type": "string",
+                            "enum": ["None", "Glamorizing", "DepictingWithoutPromotion"],
+                            "description": "Whether this segment glamorizes or condones alcohol, smoking or drug use"
+                        },
+                        "AnimalHarmOrSelfHarm": {
+                            "type": "string",
+                            "enum": ["None", "AnimalHarm", "SelfHarm", "Both"],
+                            "description": "Depicts harm to animals or self-harm/suicide in this segment"
+                        },
+                        "HarassmentOrStalking": {
+                            "type": "string",
+                            "enum": ["None", "PotentialHarassment", "Harassment"],
+                            "description": "Behaviours like following, intimidation, ignoring requests to stop in this segment"
+                        },
+                        "SegmentSummary": {
+                            "type": "string",
+                            "description": "Brief summary of what happens in this segment"
+                        },
+                        "ContextJustification": {
+                            "type": "string",
+                            "description": "Why the content in this segment is presented and if offensive material is justified"
+                        },
+                        "QatarLocations": {
+                            "type": "array",
+                            "description": "Famous Qatar locations identified in this segment. Look for well-known places including: Katara Cultural Village, The Pearl-Qatar, Souq Waqif, West Bay, Corniche, Lusail City, Lusail Stadium, Stadium 974, Al Bayt Stadium, Al Janoub Stadium, Al Thumama Stadium, Education City Stadium, Ahmad Bin Ali Stadium, Ras Abu Aboud Stadium, Hamad International Airport, Qatar National Museum, Museum of Islamic Art, Al Zubarah Fort, Aspire Zone, Sports City, Villaggio Mall, City Center Doha, Msheireb Downtown, Al Wakrah, Al Khor, Dukhan, Banana Island, Inland Sea (Khor Al Adaid), and other recognizable Qatar landmarks",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "LocationName": {
+                                        "type": "string",
+                                        "description": "Name of the Qatar location or landmark identified"
+                                    },
+                                    "Confidence": {
+                                        "type": "string",
+                                        "enum": ["High", "Medium", "Low"],
+                                        "description": "Confidence level of the location identification"
+                                    }
+                                }
+                            }
+                        },
+                        "ComplianceScore": {
+                            "type": "string",
+                            "enum": ["Compliant", "MinorConcern", "MajorConcern", "NonCompliant"],
+                            "description": "Overall compliance assessment for this segment"
+                        },
+                        "SegmentId": {
+                            "type": "string",
+                            "description": "Unique identifier for this segment"
+                        },
+                        "StartTimeMs": {
+                            "type": "integer",
+                            "description": "Start time of segment in milliseconds"
+                        },
+                        "EndTimeMs": {
+                            "type": "integer",
+                            "description": "End time of segment in milliseconds"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
